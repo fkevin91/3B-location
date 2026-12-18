@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-anthracite: #1e242b;
+  --color-orange: #e85d04;
+  --color-orange-dark: #c44e03;
+  --color-surface: #f7f8f9;
+  --color-surface-muted: #eef0f2;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-surface text-brand-anthracite font-sans;
+  }
+
+  ::selection {
+    @apply bg-brand-orange/20 text-brand-anthracite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
