@@ -14,6 +14,8 @@ export interface FleetImageAsset {
    * (jamais de marquage mono-marque).
    */
   fallbackClass?: string
+  /** Cadrage CSS `object-position`, ex. `70% center`. */
+  position?: string
 }
 
 export interface FleetFamily {

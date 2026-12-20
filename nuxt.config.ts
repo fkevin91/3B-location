@@ -27,14 +27,14 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: '3B Location — Location véhicules industriels | Serres-Castet / Pau (64)',
+      title: '3B Location — Location de poids lourds | Serres-Castet / Pau (64)',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            'Location de tracteurs, porteurs et semi-remorques à Serres-Castet / Pau (64). Parc 111 véhicules, hayon, double hayon, hydraulique — courte, moyenne et longue durée.',
+            '3B Location, spécialiste de la location de poids lourds à Serres-Castet / Pau. Solutions adaptées aux professionnels du transport.',
         },
         {
           name: 'geo.region',
@@ -50,7 +50,15 @@ export default defineNuxtConfig({
             'location camion Pau, location tracteur Serres-Castet, location porteur 64, location semi-remorque Pyrénées-Atlantiques, hayon, longue durée',
         },
       ],
-      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap',
+        },
+      ],
     },
   },
 

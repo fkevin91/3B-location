@@ -1,9 +1,5 @@
 import type { Config } from 'tailwindcss'
 
-/**
- * Design tokens 3B Location
- * Anthracite #1E242B · Orange sécurité #E85D04
- */
 export default {
   content: [
     './app/**/*.{vue,js,ts}',
@@ -23,33 +19,17 @@ export default {
           'anthracite-soft': '#2A323B',
         },
         surface: {
-          DEFAULT: '#F7F8F9',
-          muted: '#EEF0F2',
+          DEFAULT: '#F4F1EC',
+          muted: '#E8E3DB',
           card: '#FFFFFF',
         },
       },
       fontFamily: {
-        sans: [
-          'Segoe UI',
-          'Helvetica Neue',
-          'Arial',
-          'ui-sans-serif',
-          'system-ui',
-          'sans-serif',
-        ],
-        display: [
-          'Arial Black',
-          'Helvetica Neue',
-          'Arial',
-          'ui-sans-serif',
-          'sans-serif',
-        ],
-      },
-      letterSpacing: {
-        brand: '0.35em',
+        sans: ['Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Barlow Condensed', 'Arial Narrow', 'ui-sans-serif', 'sans-serif'],
       },
       maxWidth: {
-        content: '72rem',
+        content: '74rem',
       },
     },
   },

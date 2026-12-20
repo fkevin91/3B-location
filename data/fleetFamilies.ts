@@ -13,9 +13,10 @@ export const fleetFamilies: FleetFamily[] = [
     description:
       'Tracteurs pour vos flux longue distance et traction de semi-remorques. Disponibles en courte, moyenne ou longue durée.',
     image: {
-      src: '/images/famille-tracteur.jpg',
-      alt: 'Famille tracteurs routiers — parc 3B Location Serres-Castet',
+      src: '/images/parc-alignement.jpg',
+      alt: 'Tracteurs routiers alignés — parc 3B Location Serres-Castet',
       fallbackClass: 'bg-neutral-200',
+      position: 'center 62%',
     },
     equipmentHints: ['hydraulique'],
   },
@@ -26,9 +27,10 @@ export const fleetFamilies: FleetFamily[] = [
     description:
       'Porteurs polyvalents pour la distribution et les chantiers. Options hayon, double hayon et hydraulique selon besoin.',
     image: {
-      src: '/images/famille-porteur.jpg',
-      alt: 'Famille porteurs — parc 3B Location Serres-Castet / Pau',
+      src: '/images/hero-benne.jpg',
+      alt: 'Porteur benne 3B Location — famille porteurs Serres-Castet / Pau',
       fallbackClass: 'bg-neutral-200',
+      position: '72% center',
     },
     equipmentHints: ['hayon', 'double-hayon', 'hydraulique'],
   },
@@ -42,6 +44,7 @@ export const fleetFamilies: FleetFamily[] = [
       src: '/images/famille-semi.jpg',
       alt: 'Famille semi-remorques — parc 3B Location Pau / Serres-Castet',
       fallbackClass: 'bg-neutral-200',
+      position: 'center',
     },
     equipmentHints: ['hydraulique'],
   },

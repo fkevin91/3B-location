@@ -1,86 +1,69 @@
 <script setup lang="ts">
 import { siteConfig } from '#data/siteConfig'
-import { fleetFamilies } from '#data/fleetFamilies'
-import { fleetEquipments } from '#data/fleetFamilies'
 
 const { open } = useQuoteDrawer()
-
-const familyLabels = fleetFamilies.map((f) => f.shortLabel)
-const equipmentLabels = fleetEquipments.map((e) => e.label)
 </script>
 
 <template>
   <section
     id="top"
-    class="relative isolate min-h-[min(88vh,52rem)] overflow-hidden bg-brand-anthracite text-white"
+    class="bg-brand-anthracite text-white"
     aria-labelledby="hero-heading"
   >
-    <!-- Visuel plein cadre -->
-    <div class="absolute inset-0" aria-hidden="true">
-      <img
-        :src="siteConfig.assets.hero.src"
-        :alt="siteConfig.assets.hero.alt"
-        class="h-full w-full object-cover object-center"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-      >
-      <!-- Overlay contraste sous le texte (pas de pastilles flottantes) -->
-      <div
-        class="absolute inset-0 bg-gradient-to-r from-brand-anthracite via-brand-anthracite/85 to-brand-anthracite/35"
-      />
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-brand-anthracite/90 via-transparent to-brand-anthracite/40"
-      />
-    </div>
-
-    <div class="relative mx-auto flex min-h-[min(88vh,52rem)] max-w-content flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:justify-center lg:pb-20">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-orange">
-        {{ siteConfig.location.zoneLabel }}
-      </p>
-
-      <h1
-        id="hero-heading"
-        class="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"
-      >
-        {{ siteConfig.brand.name }}
-      </h1>
-
-      <p class="mt-4 max-w-xl text-lg text-white/85 text-balance sm:text-xl">
-        {{ siteConfig.fleet.vehicleCount }} véhicules ·
-        {{ familyLabels.join(', ') }} ·
-        options {{ equipmentLabels.join(', ').toLowerCase() }}.
-        Location courte, moyenne et longue durée à Serres-Castet.
-      </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          class="inline-flex items-center justify-center rounded-sm bg-brand-orange px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          @click="open()"
+    <div class="grid lg:min-h-[min(86vh,46rem)] lg:grid-cols-2">
+      <div class="relative order-1 h-[36vh] min-h-[13rem] lg:order-2 lg:h-auto lg:min-h-full">
+        <img
+          :src="siteConfig.assets.hero.src"
+          :alt="siteConfig.assets.hero.alt"
+          class="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+          width="1369"
+          height="956"
+          fetchpriority="high"
         >
-          Demander un devis
-        </button>
-        <a
-          href="#parc"
-          class="inline-flex items-center justify-center rounded-sm border border-white/35 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Voir le parc
-        </a>
+        <div class="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/55 to-transparent px-6 py-5 lg:block">
+          <p class="text-sm text-white/90">
+            Parc visible à Serres-Castet
+          </p>
+        </div>
       </div>
 
-      <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-sm text-white/70">
-        <li>
-          <span class="font-semibold text-white">{{ siteConfig.fleet.vehicleCount }}</span>
-          véhicules
-        </li>
-        <li class="hidden text-white/30 sm:inline" aria-hidden="true">|</li>
-        <li>3 grandes familles</li>
-        <li class="hidden text-white/30 sm:inline" aria-hidden="true">|</li>
-        <li>Hayon · Double hayon · Hydraulique</li>
-        <li class="hidden text-white/30 sm:inline" aria-hidden="true">|</li>
-        <li>Transition multimarque</li>
-      </ul>
+      <div class="order-2 flex flex-col justify-center px-4 py-8 sm:px-6 lg:order-1 lg:py-16 lg:pl-[max(1.5rem,calc((100vw-74rem)/2+1.5rem))] lg:pr-12">
+        <p class="kicker">
+          <span class="sm:hidden">Serres-Castet · depuis {{ siteConfig.legal.since }}</span>
+          <span class="hidden sm:inline">{{ siteConfig.location.zoneLabel }} · depuis {{ siteConfig.legal.since }}</span>
+        </p>
+
+        <h1
+          id="hero-heading"
+          class="mt-3 max-w-xl text-[2.6rem] leading-[0.92] text-balance sm:text-6xl lg:text-[4.4rem]"
+        >
+          {{ siteConfig.brand.tagline }}
+        </h1>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            :href="siteConfig.contact.phoneHref"
+            class="btn-primary w-full sm:w-auto"
+          >
+            Appeler {{ siteConfig.contact.phoneDisplay }}
+          </a>
+          <button
+            type="button"
+            class="btn-ghost w-full text-white sm:w-auto"
+            @click="open()"
+          >
+            Demander un devis
+          </button>
+        </div>
+
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+          {{ siteConfig.brand.accroche }}
+        </p>
+
+        <p class="mt-6 text-sm text-white/65">
+          {{ siteConfig.hours.summary }} · {{ siteConfig.location.addressLine }}
+        </p>
+      </div>
     </div>
   </section>
 </template>

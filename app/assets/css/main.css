@@ -6,17 +6,24 @@
   --color-anthracite: #1e242b;
   --color-orange: #e85d04;
   --color-orange-dark: #c44e03;
-  --color-surface: #f7f8f9;
-  --color-surface-muted: #eef0f2;
+  --color-surface: #f4f1ec;
+  --color-surface-muted: #e8e3db;
 }
 
 @layer base {
   html {
     @apply scroll-smooth antialiased;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-surface text-brand-anthracite font-sans;
+    @apply bg-surface font-sans text-brand-anthracite;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight;
   }
 
   ::selection {
@@ -24,8 +31,36 @@
   }
 }
 
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center bg-brand-orange px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-12 items-center justify-center border border-white/35 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange;
+  }
+
+  .kicker {
+    @apply font-display text-sm font-semibold uppercase tracking-[0.18em] text-brand-orange;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
