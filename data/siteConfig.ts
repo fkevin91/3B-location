@@ -1,7 +1,6 @@
 /**
  * Configuration centrale du site vitrine 3B Location.
- * Remplacer les chemins d’images ici (ou dans fleetFamilies.ts) pour brancher
- * de nouvelles photos de parc sans toucher aux composants.
+ * Les photos des familles du parc sont dans data/fleetCatalog.json.
  */
 export const siteConfig = {
   brand: {
@@ -13,7 +12,7 @@ export const siteConfig = {
     accroche:
       'Des solutions de location adaptées aux besoins des professionnels du transport. Proximité, réactivité et confiance : roulons ensemble vers vos projets !',
     description:
-      '3B Location, spécialiste de la location de poids lourds à Serres-Castet / Pau. Solutions adaptées aux professionnels du transport : proximité, réactivité et confiance.',
+      'Location de poids lourds sur mesure à Pau. Entreprise familiale indépendante à Serres-Castet, parc de 111 véhicules, courte, moyenne et longue durée.',
     facebookUrl:
       'https://www.facebook.com/people/3B-Location-Location-poids-lourds/61597669949417/',
   },
@@ -59,8 +58,8 @@ export const siteConfig = {
       alt: '3B Location - Spécialiste de la location de poids lourds à Serres-Castet',
     },
     hero: {
-      src: '/images/hero-benne.jpg',
-      alt: 'Porteur benne 3B Location sur route, marquage 3B Location sur la cabine',
+      src: '/images/parc-alignement.jpg',
+      alt: 'Poids lourds du parc 3B Location alignés à Serres-Castet',
       fallbackClass: 'bg-brand-anthracite',
     },
     parc: {

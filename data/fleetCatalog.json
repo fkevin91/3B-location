@@ -1,0 +1,41 @@
+{
+  "source": "catalog",
+  "families": [
+    {
+      "id": "tracteurs",
+      "label": "Tracteurs routiers",
+      "shortLabel": "Tracteur routier",
+      "tags": ["Hydraulique", "4x2 / 6x4"],
+      "cue": "PTRA 44T · Idéal régional / national",
+      "image": {
+        "src": "/images/famille-tracteur.jpg",
+        "alt": "Tracteur routier du parc 3B Location",
+        "position": "center"
+      }
+    },
+    {
+      "id": "porteurs",
+      "label": "Porteurs",
+      "shortLabel": "Porteur",
+      "tags": ["Hayon", "Double hayon", "Hydraulique"],
+      "cue": "19T - 26T · Messagerie & chantier",
+      "image": {
+        "src": "/images/famille-porteur.jpg",
+        "alt": "Porteur du parc 3B Location, équipé pour la messagerie et le chantier",
+        "position": "center"
+      }
+    },
+    {
+      "id": "semi-remorques",
+      "label": "Semi-remorques",
+      "shortLabel": "Semi-remorque",
+      "tags": ["Hydraulique", "Tautliner", "Benne"],
+      "cue": "Solutions adaptées à vos volumes",
+      "image": {
+        "src": "/images/famille-semi.jpg",
+        "alt": "Semi-remorque du parc 3B Location",
+        "position": "center"
+      }
+    }
+  ]
+}

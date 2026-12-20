@@ -67,20 +67,24 @@ export function useFormspreeQuote() {
   }
 
   function buildMailtoFallback(payload: QuoteFormPayload): string {
+    const familyLabels: Record<string, string> = {
+      tracteurs: 'Tracteur routier',
+      porteurs: 'Porteur',
+      'semi-remorques': 'Semi-remorque',
+    }
+    const durationLabels: Record<string, string> = {
+      courte: 'Courte durée',
+      moyenne: 'Moyenne durée',
+      longue: 'Longue durée',
+    }
     const subject = encodeURIComponent(`Demande de devis — ${siteConfig.brand.name}`)
     const body = encodeURIComponent(
       [
         `Entreprise : ${payload.company}`,
-        `Contact : ${payload.contactName}`,
         `Téléphone : ${payload.phone}`,
-        `Email : ${payload.email}`,
-        `Famille : ${payload.family}`,
-        `Équipements : ${payload.equipment.join(', ') || '—'}`,
-        `Durée : ${payload.duration}`,
-        `Dates : ${payload.startDate} → ${payload.endDate}`,
+        `Type de véhicule : ${familyLabels[payload.family] || 'Je ne sais pas encore'}`,
+        `Durée : ${durationLabels[payload.duration] || payload.duration}`,
         `Kilométrage estimé : ${payload.estimatedMileage}`,
-        '',
-        payload.message ?? '',
       ].join('\n'),
     )
     return `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`

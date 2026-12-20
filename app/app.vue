@@ -8,7 +8,7 @@ const ogImage = `${siteUrl}${siteConfig.assets.hero.src}`
 useSeoMeta({
   title: '3B Location — Location de poids lourds | Serres-Castet / Pau (64)',
   description: siteConfig.brand.description,
-  ogTitle: '3B Location — Spécialiste de la location de poids lourds',
+  ogTitle: '3B Location — Location de poids lourds sur mesure à Pau',
   ogDescription: siteConfig.brand.description,
   ogType: 'website',
   ogUrl: siteUrl,
@@ -54,7 +54,7 @@ useHead({
 </script>
 
 <template>
-  <div class="min-h-screen bg-surface pb-24 text-brand-anthracite sm:pb-0">
+  <div class="min-h-screen bg-white pb-24 text-brand-anthracite sm:pb-0">
     <a
       href="#contenu"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
@@ -65,16 +65,12 @@ useHead({
 
     <main id="contenu">
       <SectionsHeroSection />
-      <SectionsNeedsSection />
+      <SectionsReassuranceSection />
       <SectionsFleetFamiliesSection />
       <SectionsRentalModesSection />
-      <SectionsReassuranceSection />
-      <SectionsQuoteSection />
-      <SectionsContactSection />
     </main>
 
     <LayoutSiteFooter />
     <LayoutMobileActionBar />
-    <QuotesQuoteDrawer />
   </div>
 </template>

@@ -19,8 +19,8 @@ export default {
           'anthracite-soft': '#2A323B',
         },
         surface: {
-          DEFAULT: '#F4F1EC',
-          muted: '#E8E3DB',
+          DEFAULT: '#FFFFFF',
+          muted: '#F8FAFC',
           card: '#FFFFFF',
         },
       },

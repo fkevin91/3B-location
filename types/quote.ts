@@ -14,6 +14,7 @@ export interface QuoteFormPayload {
   contactName: string
   phone: string
   email: string
+
   /** Honeypot anti-spam — doit rester vide. */
   website: string
   message?: string
